@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>RouteOne | Online Bus Ticket Booking &amp; Fleet Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Global Toast Container -->
+  <div id="toastContainer" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Primary Navigation Bar -->
+  <nav class="navbar navbar-expand-lg site-nav no-print" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand brand" href="#home" data-route="home">
+        <span class="brand-mark"><i class="bi bi-bus-front-fill"></i></span>
+        <span>
+          route<span class="brand-accent">one</span>
+          <small>SMART BUS RESERVATIONS</small>
+        </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto align-items-lg-center nav-links" id="customerNavLinks">
+          <li class="nav-item"><a class="nav-link" href="#home" data-route="home"><i class="bi bi-house-door"></i> Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#search" data-route="search"><i class="bi bi-search"></i> Search Buses</a></li>
+          <li class="nav-item"><a class="nav-link" href="#my-bookings" data-route="my-bookings"><i class="bi bi-ticket-perforated"></i> My Bookings</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about" data-route="about"><i class="bi bi-info-circle"></i> About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact" data-route="contact"><i class="bi bi-headset"></i> Contact Us</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2 nav-right-actions">
+          <button type="button" class="btn-nav-admin" id="navAdminBtn" data-route="admin">
+            <i class="bi bi-shield-lock"></i> <span>Admin Portal</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== CUSTOMER SECTION ==================== -->
+  <main id="appMain">
+
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="app-view">
+      <div class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy-block">
+            <div class="hero-pill"><i class="bi bi-stars"></i> Trusted Intercity Bus Network Across India</div>
+            <h1>Book Bus Tickets<br><span>Without the Hassle.</span></h1>
+            <p>Search verified AC Sleeper, Volvo Multi-Axle, and Express coaches, pick your exact seat on a live deck layout, and get an instant downloadable PDF ticket — zero online payment required.</p>
+            <div class="hero-trust-row">
+              <span><i class="bi bi-check-circle-fill"></i> Instant Seat Confirmation</span>
+              <span><i class="bi bi-check-circle-fill"></i> Interactive Seat Map</span>
+              <span><i class="bi bi-check-circle-fill"></i> Official PDF E-Ticket</span>
+            </div>
+          </div>
+
+          <!-- Hero Search Card -->
+          <div class="hero-search-card">
+            <div class="search-card-header">
+              <h2><i class="bi bi-compass"></i> Find Your Bus</h2>
+              <span class="zero-pay-badge"><i class="bi bi-lightning-charge-fill"></i> No Payment Needed</span>
+            </div>
+            <form id="homeSearchForm" class="search-form-grid">
+              <div class="search-field">
+                <label for="homeSource">From (Source)</label>
+                <div class="input-icon-box">
+                  <i class="bi bi-geo-alt-fill text-danger"></i>
+                  <input type="text" id="homeSource" list="sourceCitiesList" class="form-control" placeholder="e.g. Mysore" autocomplete="off" required>
+                </div>
+              </div>
+
+              <div class="swap-btn-wrap">
+                <button type="button" id="homeSwapBtn" class="swap-circle-btn" title="Swap source and destination">
+                  <i class="bi bi-arrow-left-right"></i>
+                </button>
+              </div>
+
+              <div class="search-field">
+                <label for="homeDestination">To (Destination)</label>
+                <div class="input-icon-box">
+                  <i class="bi bi-pin-map-fill text-primary"></i>
+                  <input type="text" id="homeDestination" list="destCitiesList" class="form-control" placeholder="e.g. Bangalore" autocomplete="off" required>
+                </div>
+              </div>
+
+              <div class="search-field">
+                <label for="homeJourneyDate">Journey Date</label>
+                <div class="input-icon-box">
+                  <i class="bi bi-calendar-event-fill text-success"></i>
+                  <input type="date" id="homeJourneyDate" class="form-control" required>
+                </div>
+                <div class="quick-date-chips">
+                  <button type="button" class="date-chip" data-date-offset="0">Today</button>
+                  <button type="button" class="date-chip" data-date-offset="1">Tomorrow</button>
+                  <button type="button" class="date-chip" data-date-offset="2">+2 Days</button>
+                </div>
+              </div>
+
+              <div class="search-submit-wrap">
+                <button type="submit" class="btn-search-buses">
+                  <i class="bi bi-search"></i> Search Buses
+                </button>
+              </div>
+            </form>
+            <datalist id="sourceCitiesList"></datalist>
+            <datalist id="destCitiesList"></datalist>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Routes Section (populated dynamically from DB buses) -->
+      <div class="container section-block">
+        <div class="section-title-row">
+          <div>
+            <span class="section-eyebrow">LIVE SCHEDULED ROUTES</span>
+            <h2>Popular Intercity Routes</h2>
+            <p>Click any active route below to check live seat availability for your trip.</p>
+          </div>
+          <a href="#search" data-route="search" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
+            Explore All Buses <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+        <div id="popularRoutesGrid" class="popular-routes-grid">
+          <div class="text-muted py-4">Loading available routes from database...</div>
+        </div>
+      </div>
+
+      <!-- Why RouteOne -->
+      <div class="features-band">
+        <div class="container">
+          <div class="text-center mb-5">
+            <span class="section-eyebrow">THE ROUTEONE ADVANTAGE</span>
+            <h2 class="fw-bold">Designed for Seamless Bus Travel</h2>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+              <div class="feature-tile">
+                <div class="feature-icon coral"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+                <h5>Live Interactive Seat Map</h5>
+                <p>Choose your exact window, aisle, or sleeper berth with real-time seat availability locking.</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="feature-tile">
+                <div class="feature-icon navy"><i class="bi bi-ticket-detailed-fill"></i></div>
+                <h5>Instant PNR &amp; PDF Ticket</h5>
+                <p>Receive a unique PNR immediately upon confirmation and download your official PDF ticket.</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="feature-tile">
+                <div class="feature-icon green"><i class="bi bi-shield-check"></i></div>
+                <h5>Zero Payment Friction</h5>
+                <p>Reserve seats instantly with direct booking confirmation — no cards, UPI, or gateways needed.</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="feature-tile">
+                <div class="feature-icon blue"><i class="bi bi-arrow-repeat"></i></div>
+                <h5>Easy Self-Service</h5>
+                <p>Look up any booking using your PNR, mobile, or email to download tickets or cancel anytime.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEARCH AVAILABLE BUSES & SEAT SELECTION VIEW -->
+    <section id="view-search" class="app-view d-none">
+      <div class="search-topbar">
+        <div class="container">
+          <form id="resultsSearchForm" class="compact-search-row">
+            <div class="compact-input">
+              <label>From</label>
+              <input type="text" id="searchSource" list="sourceCitiesList" class="form-control" placeholder="Source city" required>
+            </div>
+            <button type="button" id="searchSwapBtn" class="swap-mini-btn" title="Swap"><i class="bi bi-arrow-left-right"></i></button>
+            <div class="compact-input">
+              <label>To</label>
+              <input type="text" id="searchDestination" list="destCitiesList" class="form-control" placeholder="Destination city" required>
+            </div>
+            <div class="compact-input">
+              <label>Journey Date</label>
+              <input type="date" id="searchJourneyDate" class="form-control" required>
+            </div>
+            <button type="submit" class="btn-search-compact">
+              <i class="bi bi-search"></i> Modify Search
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="container py-4">
+        <div class="results-layout">
+          <!-- Filters Sidebar -->
+          <aside class="filters-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0 fw-bold"><i class="bi bi-funnel me-2 text-danger"></i>Filters</h5>
+              <button type="button" class="btn btn-link btn-sm text-decoration-none p-0" id="resetBusFilters">Reset</button>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Bus Type</label>
+              <div class="filter-chips" id="busTypeFilterChips">
+                <button type="button" class="filter-chip active" data-type="ALL">All Types</button>
+                <button type="button" class="filter-chip" data-type="AC">AC</button>
+                <button type="button" class="filter-chip" data-type="NON-AC">Non-AC</button>
+                <button type="button" class="filter-chip" data-type="SLEEPER">Sleeper</button>
+                <button type="button" class="filter-chip" data-type="SEATER">Seater</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="busSortSelect">Sort By</label>
+              <select id="busSortSelect" class="form-select">
+                <option value="departure">Departure Time (Earliest)</option>
+                <option value="priceAsc">Ticket Price (Low to High)</option>
+                <option value="priceDesc">Ticket Price (High to Low)</option>
+                <option value="seatsDesc">Available Seats (Most)</option>
+              </select>
+            </div>
+
+            <div class="seat-legend-sidebar mt-4">
+              <div class="filter-label">Seat Legend</div>
+              <div class="legend-item"><span class="seat-dot available"></span> Available Seat</div>
+              <div class="legend-item"><span class="seat-dot booked"></span> Booked / Unavailable</div>
+              <div class="legend-item"><span class="seat-dot selected"></span> Selected Seat</div>
+            </div>
+          </aside>
+
+          <!-- Results Container -->
+          <div class="results-main">
+            <div class="results-header-bar" id="resultsHeaderBar">
+              <div>
+                <h4 class="mb-1 fw-bold" id="resultsTitle">Search Available Buses</h4>
+                <p class="text-muted small mb-0" id="resultsSubtitle">Enter source, destination, and journey date to view live buses.</p>
+              </div>
+              <span class="badge bg-light text-dark border px-3 py-2 rounded-pill" id="resultsCountBadge">0 Buses</span>
+            </div>
+
+            <div id="busResultsContainer" class="bus-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CUSTOMER DETAILS & CONFIRM BOOKING VIEW -->
+    <section id="view-checkout" class="app-view d-none">
+      <div class="container py-4 py-lg-5">
+        <!-- Stepper -->
+        <div class="checkout-stepper mb-4">
+          <div class="step done"><span class="step-num"><i class="bi bi-check"></i></span> Select Bus &amp; Seats</div>
+          <div class="step-line"></div>
+          <div class="step active"><span class="step-num">2</span> Passenger Details</div>
+          <div class="step-line"></div>
+          <div class="step"><span class="step-num">3</span> Official E-Ticket</div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <form id="checkoutForm" novalidate>
+              <!-- Contact Information -->
+              <div class="surface-card mb-4">
+                <div class="card-section-header">
+                  <div class="icon-circle bg-primary-subtle text-primary"><i class="bi bi-telephone-fill"></i></div>
+                  <div>
+                    <h5 class="mb-0 fw-bold">Contact Information</h5>
+                    <small class="text-muted">Your ticket and PNR confirmation will be linked to this contact.</small>
+                  </div>
+                </div>
+                <div class="row g-3 mt-1">
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="contactMobile">Mobile Number <span class="text-danger">*</span></label>
+                    <input type="tel" id="contactMobile" class="form-control form-control-lg" placeholder="10-digit mobile number" maxlength="15" required>
+                    <div class="invalid-feedback">Please enter a valid 10-digit mobile number.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="contactEmail">Email Address <span class="text-danger">*</span></label>
+                    <input type="email" id="contactEmail" class="form-control form-control-lg" placeholder="name@example.com" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dynamic Per-Seat Passenger Forms -->
+              <div class="surface-card mb-4">
+                <div class="card-section-header">
+                  <div class="icon-circle bg-danger-subtle text-danger"><i class="bi bi-people-fill"></i></div>
+                  <div>
+                    <h5 class="mb-0 fw-bold">Passenger Details</h5>
+                    <small class="text-muted">Enter details separately for each selected seat.</small>
+                  </div>
+                </div>
+                <div id="passengerFormsContainer" class="mt-3 d-flex flex-column gap-3"></div>
+              </div>
+
+              <!-- Confirmation Notice (No Payment) -->
+              <div class="no-payment-callout mb-4">
+                <div class="d-flex align-items-start gap-3">
+                  <i class="bi bi-check2-circle fs-3 text-success"></i>
+                  <div>
+                    <h6 class="fw-bold mb-1">Direct Reservation — No Online Payment Required</h6>
+                    <p class="mb-0 small text-muted">Click <strong>Confirm Booking</strong> below to lock your seats immediately in the database and generate your downloadable PDF ticket. No card, UPI, or gateway step is required.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="checkoutErrorBox" class="alert alert-danger d-none mb-3"></div>
+
+              <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center">
+                <button type="button" id="backToSeatsBtn" class="btn btn-outline-secondary btn-lg px-4">
+                  <i class="bi bi-arrow-left me-2"></i>Back to Seat Selection
+                </button>
+                <button type="submit" id="confirmBookingBtn" class="btn btn-confirm-booking btn-lg px-5">
+                  <i class="bi bi-ticket-perforated-fill me-2"></i>Confirm Booking
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Auto-Transferred Summary Sidebar -->
+          <div class="col-lg-4">
+            <div class="surface-card sticky-summary" id="checkoutSummaryCard">
+              <div class="summary-banner">
+                <span class="badge bg-white text-dark fw-bold mb-2">JOURNEY SUMMARY</span>
+                <h5 class="mb-1 fw-bold" id="sumBusName">—</h5>
+                <div class="small opacity-75" id="sumBusMeta">—</div>
+              </div>
+              <div class="p-3 p-md-4">
+                <div class="route-visual mb-3">
+                  <div>
+                    <div class="small text-muted">FROM</div>
+                    <div class="fw-bold fs-6" id="sumSource">—</div>
+                    <div class="small text-primary fw-semibold" id="sumDepTime">—</div>
+                    <div class="x-small text-muted" id="sumBoarding">—</div>
+                  </div>
+                  <div class="text-center px-2">
+                    <i class="bi bi-arrow-right-circle-fill text-danger fs-5"></i>
+                    <div class="x-small text-muted" id="sumDuration">—</div>
+                  </div>
+                  <div class="text-end">
+                    <div class="small text-muted">TO</div>
+                    <div class="fw-bold fs-6" id="sumDest">—</div>
+                    <div class="small text-primary fw-semibold" id="sumArrTime">—</div>
+                    <div class="x-small text-muted" id="sumDropping">—</div>
+                  </div>
+                </div>
+
+                <hr class="my-3">
+                <div class="summary-kv"><span>Journey Date</span><strong id="sumJourneyDate">—</strong></div>
+                <div class="summary-kv"><span>Selected Seats</span><strong id="sumSeats" class="text-primary">—</strong></div>
+                <div class="summary-kv"><span>Passengers</span><strong id="sumPassengerCount">0</strong></div>
+                <div class="summary-kv"><span>Price per Seat</span><strong id="sumPricePerSeat">₹0</strong></div>
+                <hr class="my-3">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="fw-bold text-muted">Total Booking Amount</span>
+                  <span class="fs-4 fw-extrabold text-success" id="sumTotalAmount">₹0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GENERATED BUS TICKET VIEW -->
+    <section id="view-ticket" class="app-view d-none">
+      <div class="container py-4 py-lg-5">
+        <div class="ticket-success-banner no-print mb-4" id="ticketSuccessBanner">
+          <div class="d-flex align-items-center gap-3">
+            <div class="success-pulse"><i class="bi bi-check-lg"></i></div>
+            <div>
+              <h4 class="mb-1 fw-bold" id="ticketBannerTitle">Booking Confirmed Successfully!</h4>
+              <p class="mb-0 text-muted" id="ticketBannerSub">Your seats are permanently reserved. Download your official PDF ticket below.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Printable Bus Ticket -->
+        <div id="printableTicketCard" class="ticket-sheet">
+          <div class="ticket-header">
+            <div class="d-flex align-items-center gap-3">
+              <div class="ticket-logo"><i class="bi bi-bus-front-fill"></i></div>
+              <div>
+                <div class="ticket-platform">RouteOne Travels</div>
+                <div class="ticket-subtitle">OFFICIAL BUS RESERVATION E-TICKET</div>
+              </div>
+            </div>
+            <div class="text-md-end mt-3 mt-md-0">
+              <div class="pnr-label">BOOKING ID / PNR</div>
+              <div class="pnr-code" id="tktBookingCode">—</div>
+              <span class="status-pill" id="tktStatusBadge">CONFIRMED</span>
+            </div>
+          </div>
+
+          <div class="ticket-route-strip">
+            <div class="row align-items-center g-3">
+              <div class="col-md-4">
+                <div class="tkt-field-label">SOURCE</div>
+                <div class="tkt-city" id="tktSource">—</div>
+                <div class="tkt-time" id="tktDepTime">—</div>
+                <div class="tkt-point"><i class="bi bi-geo-alt"></i> <span id="tktBoarding">—</span></div>
+              </div>
+              <div class="col-md-4 text-md-center">
+                <div class="tkt-duration-pill" id="tktDuration">—</div>
+                <div class="tkt-journey-date mt-2"><i class="bi bi-calendar3"></i> <span id="tktJourneyDate">—</span></div>
+              </div>
+              <div class="col-md-4 text-md-end">
+                <div class="tkt-field-label">DESTINATION</div>
+                <div class="tkt-city" id="tktDest">—</div>
+                <div class="tkt-time" id="tktArrTime">—</div>
+                <div class="tkt-point"><i class="bi bi-pin-map"></i> <span id="tktDropping">—</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-body">
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6 col-lg-3">
+                <div class="tkt-info-box">
+                  <span class="tkt-field-label">BUS OPERATOR</span>
+                  <strong id="tktOperator">—</strong>
+                  <small class="d-block text-muted" id="tktBusNumber">—</small>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <div class="tkt-info-box">
+                  <span class="tkt-field-label">BUS TYPE</span>
+                  <strong id="tktBusType">—</strong>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <div class="tkt-info-box">
+                  <span class="tkt-field-label">SELECTED SEATS</span>
+                  <strong class="text-primary" id="tktSeats">—</strong>
+                  <small class="d-block text-muted"><span id="tktPaxCount">1</span> Passenger(s)</small>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-3">
+                <div class="tkt-info-box">
+                  <span class="tkt-field-label">CONTACT DETAILS</span>
+                  <strong id="tktMobile">—</strong>
+                  <small class="d-block text-muted text-truncate" id="tktEmail">—</small>
+                </div>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-uppercase small text-muted mb-2">Passenger Manifest</h6>
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered align-middle mb-0 ticket-pax-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Passenger Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Seat Number</th>
+                  </tr>
+                </thead>
+                <tbody id="tktPassengersBody"></tbody>
+              </table>
+            </div>
+
+            <div class="ticket-fare-footer">
+              <div>
+                <div class="small text-muted">Price Per Seat: <strong id="tktPricePerSeat">₹0</strong> × <strong id="tktPaxCount2">0</strong> Seat(s)</div>
+                <div class="x-small text-muted">Booked On: <span id="tktBookingDate">—</span> • Direct Reservation (No Payment Required)</div>
+              </div>
+              <div class="text-md-end">
+                <div class="small text-muted fw-semibold">TOTAL TICKET AMOUNT</div>
+                <div class="fs-3 fw-extrabold text-success" id="tktTotalAmount">₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-perforation"></div>
+          <div class="ticket-bottom-note">
+            <span><i class="bi bi-info-circle"></i> Carry a valid photo ID while boarding. Arrive 15 mins prior to departure.</span>
+            <span>PNR: <strong id="tktCodeFooter">—</strong></span>
+          </div>
+        </div>
+
+        <!-- Required Action Buttons -->
+        <div class="ticket-actions-bar no-print mt-4">
+          <button type="button" id="btnDownloadPdf" class="btn btn-danger btn-lg px-4">
+            <i class="bi bi-file-earmark-pdf-fill me-2"></i>Download Ticket PDF
+          </button>
+          <button type="button" id="btnPrintTicket" class="btn btn-outline-dark btn-lg px-4">
+            <i class="bi bi-printer-fill me-2"></i>Print Ticket
+          </button>
+          <button type="button" id="btnViewMyBooking" class="btn btn-outline-primary btn-lg px-4">
+            <i class="bi bi-ticket-detailed me-2"></i>View My Booking
+          </button>
+          <button type="button" id="btnBackHome" class="btn btn-light border btn-lg px-4">
+            <i class="bi bi-house-door me-2"></i>Back to Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY BOOKINGS VIEW -->
+    <section id="view-my-bookings" class="app-view d-none">
+      <div class="container py-5">
+        <div class="row justify-content-center mb-4">
+          <div class="col-lg-8 text-center">
+            <span class="section-eyebrow">CUSTOMER SELF-SERVICE</span>
+            <h2 class="fw-bold">Find &amp; Manage Your Bookings</h2>
+            <p class="text-muted">Find your saved booking using its PNR, mobile number, or email. Then use Edit or Delete directly on the booking card—no separate contact verification is required.</p>
+            <form id="myBookingsSearchForm" class="lookup-bar mt-4">
+              <div class="input-group input-group-lg">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                <input type="text" id="myBookingQuery" class="form-control" placeholder="Enter PNR, Mobile Number, or Email" required>
+                <button class="btn btn-danger px-4 fw-bold" type="submit">Find Booking</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="myBookingsResults" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT US VIEW -->
+    <section id="view-about" class="app-view d-none">
+      <div class="container py-5">
+        <div class="row align-items-center g-5 mb-5">
+          <div class="col-lg-6">
+            <span class="section-eyebrow">ABOUT ROUTEONE</span>
+            <h1 class="fw-bold mb-3">Reimagining Intercity Bus Reservations</h1>
+            <p class="lead text-muted">RouteOne connects travellers with trusted fleet operators through real-time seat inventory, transparent pricing, and instant digital ticketing.</p>
+            <p class="text-muted">Built on a transactional Spring Boot &amp; MySQL architecture, RouteOne ensures every seat reservation is atomically locked—preventing double bookings while giving administrators full operational visibility across routes, passengers, and schedules.</p>
+            <div class="row g-3 mt-3">
+              <div class="col-6">
+                <div class="about-stat-box">
+                  <div class="fs-3 fw-bold text-danger">100%</div>
+                  <div class="small text-muted">Atomic Seat Locking</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="about-stat-box">
+                  <div class="fs-3 fw-bold text-primary">24×7</div>
+                  <div class="small text-muted">Instant PDF E-Ticketing</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="about-visual-card">
+              <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80" alt="Modern highway coach" class="img-fluid rounded-4 shadow">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT US VIEW -->
+    <section id="view-contact" class="app-view d-none">
+      <div class="container py-5">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <span class="section-eyebrow">24×7 TRAVEL SUPPORT</span>
+            <h2 class="fw-bold mb-3">Get in Touch With RouteOne</h2>
+            <p class="text-muted mb-4">Have questions about boarding points, group bookings, or schedule updates? Send us a message directly—our team reviews every inquiry in the Admin Portal.</p>
+            <div class="contact-info-list">
+              <div class="contact-item"><i class="bi bi-telephone-fill"></i><div><strong>Helpline</strong><span>+91 80 4567 8900</span></div></div>
+              <div class="contact-item"><i class="bi bi-envelope-fill"></i><div><strong>Support Email</strong><span>support@routeone.in</span></div></div>
+              <div class="contact-item"><i class="bi bi-geo-alt-fill"></i><div><strong>Headquarters</strong><span>MG Road, Bengaluru, Karnataka 560001</span></div></div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="surface-card p-4 p-md-5">
+              <h4 class="fw-bold mb-3">Send Us a Message</h4>
+              <form id="contactForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="contactName">Full Name *</label>
+                    <input type="text" id="contactName" class="form-control" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="contactFormEmail">Email Address *</label>
+                    <input type="email" id="contactFormEmail" class="form-control" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="contactPhone">Phone Number</label>
+                    <input type="tel" id="contactPhone" class="form-control">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="contactSubject">Subject *</label>
+                    <input type="text" id="contactSubject" class="form-control" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-semibold" for="contactMessage">Message *</label>
+                    <textarea id="contactMessage" rows="4" class="form-control" required></textarea>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-danger btn-lg px-4 fw-bold">
+                      <i class="bi bi-send-fill me-2"></i>Submit Inquiry
+                    </button>
+                  </div>
+                </div>
+              </form>
+              <div id="contactStatusMsg" class="alert mt-3 d-none"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN SECTION ==================== -->
+    <section id="view-admin" class="app-view d-none">
+      <!-- Admin Login View -->
+      <div id="adminLoginPanel" class="container py-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="surface-card p-4 p-md-5 shadow-lg">
+              <div class="text-center mb-4">
+                <div class="admin-shield-badge mx-auto mb-3"><i class="bi bi-shield-lock-fill"></i></div>
+                <h3 class="fw-bold mb-1">Admin Portal Login</h3>
+                <p class="text-muted small">Sign in to manage buses, booking records, customers, and analytics.</p>
+              </div>
+              <form id="adminLoginForm">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold" for="adminUsername">Username</label>
+                  <input type="text" id="adminUsername" class="form-control form-control-lg" placeholder="Enter admin username" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold" for="adminPassword">Password</label>
+                  <input type="password" id="adminPassword" class="form-control form-control-lg" placeholder="Enter password" required>
+                </div>
+                <div id="adminLoginError" class="alert alert-danger d-none small"></div>
+                <button type="submit" class="btn btn-navy w-100 btn-lg fw-bold mt-2">
+                  <i class="bi bi-box-arrow-in-right me-2"></i>Login to Dashboard
+                </button>
+              </form>
+              <div class="demo-cred-hint mt-4">
+                <i class="bi bi-key-fill text-warning me-1"></i>
+                Default Admin: <code>admin</code> / <code>admin123</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authenticated Admin Workspace -->
+      <div id="adminWorkspace" class="d-none">
+        <div class="admin-shell">
+          <aside class="admin-sidebar no-print">
+            <div class="admin-sidebar-header">
+              <div class="small text-uppercase opacity-75">Admin Console</div>
+              <div class="fw-bold" id="adminProfileName">System Administrator</div>
+            </div>
+            <nav class="admin-menu">
+              <button type="button" class="admin-menu-btn active" data-admin-tab="dashboard"><i class="bi bi-speedometer2"></i> Dashboard</button>
+              <button type="button" class="admin-menu-btn" data-admin-tab="buses"><i class="bi bi-bus-front"></i> Manage Buses</button>
+              <button type="button" class="admin-menu-btn" data-admin-tab="bookings"><i class="bi bi-journal-text"></i> Booking Records</button>
+              <button type="button" class="admin-menu-btn" data-admin-tab="customers"><i class="bi bi-people"></i> Manage Customers</button>
+              <button type="button" class="admin-menu-btn" data-admin-tab="reports"><i class="bi bi-bar-chart-line"></i> Reports</button>
+              <hr class="border-light opacity-25 my-2">
+              <button type="button" class="admin-menu-btn text-warning" id="adminLogoutBtn"><i class="bi bi-box-arrow-left"></i> Logout</button>
+            </nav>
+          </aside>
+
+          <div class="admin-content">
+            <!-- Admin Tab 1: Dashboard -->
+            <div id="admin-tab-dashboard" class="admin-tab">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                  <h3 class="fw-bold mb-1">Operations Dashboard</h3>
+                  <p class="text-muted small mb-0">Real-time metrics calculated directly from MySQL database records.</p>
+                </div>
+                <button type="button" class="btn btn-outline-primary btn-sm px-3" id="refreshDashboardBtn">
+                  <i class="bi bi-arrow-clockwise me-1"></i>Refresh Stats
+                </button>
+              </div>
+
+              <div class="admin-kpi-grid mb-4">
+                <div class="kpi-card">
+                  <div class="kpi-icon blue"><i class="bi bi-ticket-perforated-fill"></i></div>
+                  <div class="kpi-value" id="kpiTotalBookings">0</div>
+                  <div class="kpi-label">Total Bookings</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-icon green"><i class="bi bi-check-circle-fill"></i></div>
+                  <div class="kpi-value" id="kpiConfirmedBookings">0</div>
+                  <div class="kpi-label">Confirmed Bookings</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-icon red"><i class="bi bi-x-circle-fill"></i></div>
+                  <div class="kpi-value" id="kpiCancelledBookings">0</div>
+                  <div class="kpi-label">Cancelled Bookings</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-icon violet"><i class="bi bi-people-fill"></i></div>
+                  <div class="kpi-value" id="kpiTotalPassengers">0</div>
+                  <div class="kpi-label">Total Passengers</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-icon amber"><i class="bi bi-bus-front-fill"></i></div>
+                  <div class="kpi-value" id="kpiAvailableBuses">0</div>
+                  <div class="kpi-label">Available Buses</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-icon teal"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+                  <div class="kpi-value" id="kpiSeatsBooked">0</div>
+                  <div class="kpi-label">Active Seats Booked</div>
+                </div>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-lg-5">
+                  <div class="surface-card p-4 h-100">
+                    <h6 class="fw-bold mb-3">Booking Status Breakdown</h6>
+                    <div class="chart-wrap"><canvas id="statusChart"></canvas></div>
+                  </div>
+                </div>
+                <div class="col-lg-7">
+                  <div class="surface-card p-4 h-100">
+                    <h6 class="fw-bold mb-3">Top Routes by Bookings</h6>
+                    <div class="chart-wrap"><canvas id="routesChart"></canvas></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Tab 2: Manage Buses -->
+            <div id="admin-tab-buses" class="admin-tab d-none">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                  <h3 class="fw-bold mb-1">Manage Buses &amp; Schedules</h3>
+                  <p class="text-muted small mb-0">Add, edit, activate, or remove buses from the live fleet.</p>
+                </div>
+                <button type="button" class="btn btn-danger px-4 fw-bold" id="openAddBusModalBtn">
+                  <i class="bi bi-plus-lg me-1"></i>Add New Bus
+                </button>
+              </div>
+              <div class="surface-card overflow-hidden">
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0 admin-table">
+                    <thead>
+                      <tr>
+                        <th>Bus Number</th>
+                        <th>Operator</th>
+                        <th>Type</th>
+                        <th>Route</th>
+                        <th>Timings</th>
+                        <th>Seats</th>
+                        <th>Fare</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminBusesTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Tab 3: Booking Records -->
+            <div id="admin-tab-bookings" class="admin-tab d-none">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <div>
+                  <h3 class="fw-bold mb-1">Complete Booking Records</h3>
+                  <p class="text-muted small mb-0">Live reservation records from MySQL with multi-criteria search, edit, cancel, and delete.</p>
+                </div>
+                <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-semibold" id="adminRecordsCount">0 Records</span>
+              </div>
+
+              <!-- 8-Criteria Advanced Search & Filter Bar -->
+              <div class="surface-card p-3 p-md-4 mb-4">
+                <form id="adminBookingFilterForm" class="row g-3">
+                  <div class="col-md-6 col-xl-3">
+                    <label class="form-label small fw-bold">Passenger Name</label>
+                    <input type="text" id="fltPassengerName" class="form-control" placeholder="Search passenger...">
+                  </div>
+                  <div class="col-md-6 col-xl-3">
+                    <label class="form-label small fw-bold">Mobile Number</label>
+                    <input type="text" id="fltMobile" class="form-control" placeholder="Search mobile...">
+                  </div>
+                  <div class="col-md-6 col-xl-3">
+                    <label class="form-label small fw-bold">Booking ID / PNR</label>
+                    <input type="text" id="fltBookingId" class="form-control" placeholder="e.g. RO... or ID">
+                  </div>
+                  <div class="col-md-6 col-xl-3">
+                    <label class="form-label small fw-bold">Booking Status</label>
+                    <select id="fltStatus" class="form-select">
+                      <option value="ALL">All Statuses</option>
+                      <option value="CONFIRMED">CONFIRMED</option>
+                      <option value="CANCELLED">CANCELLED</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 col-xl-3">
+                    <label class="form-label small fw-bold">Source Location</label>
+                    <input type="text" id="fltSource" class="form-control" placeholder="From city...">
+                  </div>
+                  <div class="col-md-6 col-xl-3">
+                    <label class="form-label small fw-bold">Destination Location</label>
+                    <input type="text" id="fltDestination" class="form-control" placeholder="To city...">
+                  </div>
+                  <div class="col-md-6 col-xl-3">
+                    <label class="form-label small fw-bold">Journey Date</label>
+                    <input type="date" id="fltJourneyDate" class="form-control">
+                  </div>
+                  <div class="col-md-6 col-xl-3">
+                    <label class="form-label small fw-bold">Booking Date</label>
+                    <input type="date" id="fltBookingDate" class="form-control">
+                  </div>
+                  <div class="col-12 d-flex flex-wrap gap-2 justify-content-end pt-1">
+                    <button type="button" id="clearAdminFiltersBtn" class="btn btn-light border px-4">
+                      <i class="bi bi-x-circle me-1"></i>Clear Filters
+                    </button>
+                    <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                      <i class="bi bi-search me-1"></i>Search
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="surface-card overflow-hidden">
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0 admin-table">
+                    <thead>
+                      <tr>
+                        <th>Booking ID</th>
+                        <th>Passenger Name</th>
+                        <th>Mobile</th>
+                        <th>Email</th>
+                        <th>Source</th>
+                        <th>Destination</th>
+                        <th>Journey Date</th>
+                        <th>Bus Name</th>
+                        <th>Seats</th>
+                        <th>Pax</th>
+                        <th>Total</th>
+                        <th>Booking Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminBookingsTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Tab 4: Manage Customers -->
+            <div id="admin-customers" class="admin-tab d-none">
+              <div class="mb-4">
+                <h3 class="fw-bold mb-1">Registered Customers</h3>
+                <p class="text-muted small mb-0">Customer directory aggregated dynamically from database bookings.</p>
+              </div>
+              <div class="surface-card overflow-hidden">
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0 admin-table">
+                    <thead>
+                      <tr>
+                        <th>Customer Name</th>
+                        <th>Mobile Number</th>
+                        <th>Email</th>
+                        <th>Total Bookings</th>
+                        <th>Confirmed</th>
+                        <th>Cancelled</th>
+                        <th>Passengers</th>
+                        <th>Total Value</th>
+                        <th>Last Journey</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminCustomersTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Tab 5: Reports -->
+            <div id="admin-tab-reports" class="admin-tab d-none">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                  <h3 class="fw-bold mb-1">Analytics, Reports &amp; Inquiries</h3>
+                  <p class="text-muted small mb-0">Export booking reports and review customer contact submissions.</p>
+                </div>
+                <button type="button" id="exportCsvReportBtn" class="btn btn-success px-4 fw-semibold">
+                  <i class="bi bi-download me-2"></i>Export Bookings CSV
+                </button>
+              </div>
+
+              <div class="admin-kpi-grid mb-4">
+                <div class="kpi-card"><div class="kpi-value" id="reportTotalBookings">0</div><div class="kpi-label">Total Bookings</div></div>
+                <div class="kpi-card"><div class="kpi-value" id="reportConfirmedBookings">0</div><div class="kpi-label">Confirmed Bookings</div></div>
+                <div class="kpi-card"><div class="kpi-value" id="reportCancelledBookings">0</div><div class="kpi-label">Cancelled Bookings</div></div>
+                <div class="kpi-card"><div class="kpi-value" id="reportTotalPassengers">0</div><div class="kpi-label">Total Passengers</div></div>
+                <div class="kpi-card"><div class="kpi-value" id="reportTotalRevenue">₹0</div><div class="kpi-label">Confirmed Revenue</div></div>
+              </div>
+              <div class="surface-card p-3 p-md-4 mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <h5 class="fw-bold mb-0">All Customer Bookings</h5>
+                  <input id="reportBookingSearch" class="form-control" style="max-width:360px" placeholder="Search PNR, customer, mobile or bus number">
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle">
+                    <thead><tr><th>Booking ID / PNR</th><th>Customer</th><th>Email / Mobile</th><th>Bus</th><th>Route</th><th>Journey</th><th>Passengers</th><th>Seats</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="adminReportsBookingsBody"><tr><td colspan="11" class="text-center text-muted py-4">Loading bookings...</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="row g-4 mb-4">
+                <div class="col-lg-6">
+                  <div class="surface-card p-4 h-100">
+                    <h5 class="fw-bold mb-3">Route Performance Summary</h5>
+                    <div class="table-responsive">
+                      <table class="table table-sm align-middle mb-0">
+                        <thead><tr><th>Route</th><th>Bookings</th><th>Passengers</th><th>Confirmed Value</th></tr></thead>
+                        <tbody id="reportRoutesTableBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="surface-card p-4 h-100">
+                    <h5 class="fw-bold mb-3">Customer Inquiries</h5>
+                    <div id="adminMessagesList" class="d-flex flex-column gap-2"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Customer Edit Booking Modal -->
+  <div class="modal fade" id="customerEditBookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div><h5 class="modal-title fw-bold">Edit My Booking <span id="customerEditPnr" class="text-primary"></span></h5>
+            <small class="text-muted">Make changes directly to this saved booking. Seat availability is checked before saving.</small></div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="customerEditBookingForm">
+          <div class="modal-body">
+            <div class="alert alert-info py-2 small">Only confirmed future bookings can be edited. Changes are saved to your existing booking record.</div>
+            <div class="row g-3">
+              <div class="col-md-4"><label class="form-label fw-semibold" for="customerEditMobile">Contact mobile</label><input id="customerEditMobile" class="form-control" required maxlength="15"></div>
+              <div class="col-md-4"><label class="form-label fw-semibold" for="customerEditEmail">Contact email</label><input id="customerEditEmail" type="email" class="form-control" required></div>
+              <div class="col-md-5"><label class="form-label fw-semibold" for="customerEditDate">Journey date</label><input id="customerEditDate" type="date" class="form-control" required></div>
+            </div>
+            <hr><div class="d-flex justify-content-between align-items-center mb-2"><h6 class="fw-bold mb-0">Passenger and seat details</h6><span id="customerEditFare" class="badge bg-success-subtle text-success fs-6"></span></div>
+            <div id="customerEditPassengers" class="d-grid gap-3"></div>
+            <div id="customerEditError" class="alert alert-danger mt-3 d-none" role="alert"></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-light border" data-bs-dismiss="modal">Close</button><button type="submit" id="customerEditSave" class="btn btn-primary fw-bold">Save Changes</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Booking Modal (Admin) -->
+  <div class="modal fade" id="editBookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title fw-bold">Edit Booking <span id="editModalPnr" class="text-primary"></span></h5>
+            <small class="text-muted">Changes validate seat availability and recalculate total fare automatically.</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="editBookingForm">
+          <div class="modal-body">
+            <input type="hidden" id="editBookingId">
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Bus / Route</label>
+                <select id="editBusSelect" class="form-select" required></select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold">Journey Date</label>
+                <input type="date" id="editJourneyDate" class="form-control" required>
+              </div>
+              <div class="col-md-2">
+                <label class="form-label fw-semibold">Mobile Number</label>
+                <input type="text" id="editMobile" class="form-control" required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold">Email</label>
+                <input type="email" id="editEmail" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <div class="col-lg-6">
+                <h6 class="fw-bold mb-2">Interactive Seat Availability (Click to Toggle Seats)</h6>
+                <div id="editSeatPickerContainer" class="border rounded-3 p-3 bg-light"></div>
+              </div>
+              <div class="col-lg-6">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h6 class="fw-bold mb-0">Passenger Details</h6>
+                  <span class="badge bg-success-subtle text-success fs-6" id="editRecalcTotal">Total: ₹0</span>
+                </div>
+                <div id="editPassengersList" class="d-flex flex-column gap-2"></div>
+              </div>
+            </div>
+            <div id="editBookingError" class="alert alert-danger mt-3 d-none"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary px-4 fw-bold">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Bus Modal (Admin) -->
+  <div class="modal fade" id="busFormModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="busModalTitle">Add New Bus</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="adminBusForm">
+          <div class="modal-body">
+            <input type="hidden" id="busEditId">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Operator Name *</label>
+                <input type="text" id="busOperator" class="form-control" placeholder="e.g. VRL Travels" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Bus Number *</label>
+                <input type="text" id="busNumber" class="form-control" placeholder="e.g. KA-01-AB-9900" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Bus Type *</label>
+                <select id="busType" class="form-select" required>
+                  <option value="AC Sleeper">AC Sleeper</option>
+                  <option value="AC Seater">AC Seater</option>
+                  <option value="Volvo Multi-Axle AC">Volvo Multi-Axle AC</option>
+                  <option value="Non-AC Sleeper">Non-AC Sleeper</option>
+                  <option value="Non-AC Seater">Non-AC Seater</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Source City *</label>
+                <input type="text" id="busSource" class="form-control" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Destination City *</label>
+                <input type="text" id="busDestination" class="form-control" required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold">Departure Time *</label>
+                <input type="time" id="busDepTime" class="form-control" required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold">Arrival Time *</label>
+                <input type="time" id="busArrTime" class="form-control" required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold">Total Seats *</label>
+                <input type="number" id="busTotalSeats" class="form-control" min="12" max="50" value="40" required>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold">Ticket Price (₹) *</label>
+                <input type="number" id="busFare" class="form-control" min="1" step="0.01" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Boarding Point *</label>
+                <input type="text" id="busBoarding" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Dropping Point *</label>
+                <input type="text" id="busDropping" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Amenities</label>
+                <input type="text" id="busAmenities" class="form-control" placeholder="AC, WiFi, Charging Point, Live GPS">
+              </div>
+            </div>
+            <div id="busFormError" class="alert alert-danger mt-3 d-none"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-danger px-4 fw-bold">Save Bus</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Cancel / Permanent Delete) -->
+  <div class="modal fade" id="confirmActionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="confirmModalTitle">Confirm Action</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="confirmModalBody">Are you sure?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">No, Keep</button>
+          <button type="button" class="btn btn-danger fw-bold" id="confirmModalActionBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="brand-mark small-mark"><i class="bi bi-bus-front-fill"></i></span>
+            <span class="fw-bold fs-5 text-white">route<span class="text-danger">one</span></span>
+          </div>
+          <p class="small text-secondary mb-0">Online Bus Travel Booking &amp; Fleet Management System.</p>
+        </div>
+        <div class="col-md-6 text-md-end footer-links">
+          <a href="#home" data-route="home">Home</a>
+          <a href="#search" data-route="search">Search Buses</a>
+          <a href="#my-bookings" data-route="my-bookings">My Bookings</a>
+          <a href="#about" data-route="about">About Us</a>
+          <a href="#contact" data-route="contact">Contact Us</a>
+          <a href="#admin" data-route="admin">Admin</a>
+        </div>
+      </div>
+      <hr class="border-secondary opacity-25 my-3">
+      <div class="d-flex justify-content-between small text-secondary">
+        <span>© 2026 RouteOne Travels. All rights reserved.</span>
+        <span>Built with Spring Boot &amp; MySQL</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/customer.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
